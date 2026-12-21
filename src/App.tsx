@@ -160,7 +160,6 @@ export function App() {
     <>
       <Navbar
         locale={locale}
-        siteVisits={siteVisits}
         t={t.nav}
         onToggleLocale={() => setLocale((prev) => (prev === 'pt' ? 'en' : 'pt'))}
       />
