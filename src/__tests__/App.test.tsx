@@ -13,15 +13,15 @@ describe('Meus Recursos (skills.sh style) — Integração', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: 'Meus recursos de dev, IA & Open Source.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tudo que eu aprendi como dev, aberto pra você.' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Switch to English' }));
 
-    expect(screen.getByRole('heading', { name: 'My dev, AI & Open Source resources.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Everything I’ve learned as a dev, open to you.' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Mudar para Português' })).toHaveTextContent('PT');
 
     await user.click(screen.getByRole('button', { name: 'Mudar para Português' }));
-    expect(screen.getByRole('heading', { name: 'Meus recursos de dev, IA & Open Source.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tudo que eu aprendi como dev, aberto pra você.' })).toBeInTheDocument();
   });
 
   it('TI-02: filtra recursos dinamicamente pela barra de busca', async () => {

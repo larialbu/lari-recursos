@@ -88,7 +88,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     },
     header: {
       eyebrow: 'LARICODE · DIRETÓRIO DE RECURSOS',
-      title: 'Meus recursos de dev, IA & Open Source.',
+      title: 'Tudo que eu aprendi como dev, aberto pra você.',
       subtitle: 'Da Larissa Albuquerque · GEG Recife · @ BBTS · CIn/UFPE',
       cliCopy: 'Copiar',
       cliCopied: 'Copiado',
@@ -171,7 +171,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     },
     header: {
       eyebrow: 'LARICODE · RESOURCES DIRECTORY',
-      title: 'My dev, AI & Open Source resources.',
+      title: 'Everything I’ve learned as a dev, open to you.',
       subtitle: 'By Larissa Albuquerque · GEG Recife · @ BBTS · CIn/UFPE',
       cliCopy: 'Copy',
       cliCopied: 'Copied',
