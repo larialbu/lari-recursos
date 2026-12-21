@@ -66,6 +66,7 @@ export interface HardSkillGroup {
 }
 
 export const LARICODE_HOME_URL = 'https://www.laricode.com/';
+export const LARI_APPS_URL = 'https://larialbu.github.io/lari-apps/';
 export const GITHUB_PROFILE_URL = 'https://github.com/larialbu';
 export const LARI_SKILLS_REPO_URL = 'https://github.com/larialbu/lari-skills';
 export const CONTACT_EMAIL = 'contato.lari.devcode@gmail.com';

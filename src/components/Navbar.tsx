@@ -1,4 +1,4 @@
-import { LARICODE_HOME_URL, type Locale } from '../data/resources';
+import { LARI_APPS_URL, LARICODE_HOME_URL, type Locale } from '../data/resources';
 import type { TranslationDict } from '../i18n/translations';
 
 interface NavbarProps {
@@ -31,6 +31,14 @@ export function Navbar({ locale, siteVisits, t, onToggleLocale }: NavbarProps) {
         <header className="navbar-capsule">
           <div className="brand-group">
             <a
+              href={LARI_APPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link"
+            >
+              Apps ↗
+            </a>
+            <a
               href={LARICODE_HOME_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -58,6 +66,14 @@ export function Navbar({ locale, siteVisits, t, onToggleLocale }: NavbarProps) {
             </a>
             <a href="#cupons" className="nav-link">
               {locale === 'pt' ? 'Cupons' : 'Coupons'}
+            </a>
+            <a
+              href={LARI_APPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link"
+            >
+              Apps ↗
             </a>
             <a
               href={LARICODE_HOME_URL}
