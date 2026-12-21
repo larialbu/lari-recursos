@@ -203,9 +203,14 @@ button {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   gap: 32px;
   align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-eyebrow-pill {
@@ -237,7 +242,10 @@ button {
 
 .hero-portrait-stage {
   position: relative;
+  width: 100%;
+  max-width: 300px;
   min-height: 290px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -246,9 +254,9 @@ button {
 .bauhaus-sun-bg {
   position: absolute;
   top: 6px;
-  left: 24px;
-  width: 112px;
-  height: 112px;
+  left: 12px;
+  width: 108px;
+  height: 108px;
   border-radius: 50%;
   background: var(--marigold);
   opacity: 0.92;
@@ -257,9 +265,9 @@ button {
 .bauhaus-coral-bg {
   position: absolute;
   bottom: 18px;
-  right: 26px;
-  width: 68px;
-  height: 68px;
+  right: 12px;
+  width: 64px;
+  height: 64px;
   border-radius: 14px;
   background: var(--coral);
   opacity: 0.9;
@@ -363,6 +371,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
   min-width: 0;
   max-width: 460px;
   padding: 9px 12px;
@@ -483,6 +492,7 @@ button {
 
 .resource-section:last-of-type {
   border-bottom: none;
+  padding-bottom: 16px;
 }
 
 .section-header {
@@ -846,10 +856,10 @@ button {
 
 .project-title-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .repo-stats {
@@ -1164,9 +1174,70 @@ button {
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .main-content {
+    padding: 32px 0 48px;
+  }
+
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .navbar-wrap {
+    padding: 8px 12px 0;
+  }
+
+  .navbar-capsule {
+    padding: 6px 8px 6px 10px;
+    gap: 10px;
+  }
+
+  .bauhaus-trio {
+    display: none;
+  }
+
+  .nav-actions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .nav-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    font-size: 12.5px;
+  }
+
+  .lang-toggle {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .roadmap-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    width: 100%;
+  }
+
+  .roadmap-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .roadmap-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .metrics-strip {
@@ -1197,20 +1268,5 @@ button {
 
   .skill-desc {
     grid-column: 1 / 4;
-  }
-}
-
-@media (max-width: 560px) {
-  .navbar-capsule {
-    padding: 12px 16px;
-    gap: 10px;
-  }
-
-  .nav-actions {
-    gap: 10px;
-  }
-
-  .nav-link {
-    font-size: 12.5px;
   }
 }
