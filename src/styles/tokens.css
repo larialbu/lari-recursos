@@ -1,49 +1,49 @@
 :root {
-  /* Soft, Refined Dark Palette */
-  --bg: #0e1015;
-  --bg-elevated: #14171f;
-  --surface: #151821;
-  --surface-hover: #1b1f2a;
-  --surface-muted: #1b1f2a;
+  /* Clean, Soft Graphite/Slate Dark Palette (not pitch black) */
+  --bg: #1c212b;
+  --bg-elevated: #242a37;
+  --surface: #242a37;
+  --surface-hover: #2d3545;
+  --surface-muted: #2a3140;
 
   /* Text */
-  --text: #f3f4f6;
-  --ink: #f3f4f6;
-  --muted: #9ca3af;
-  --faint: #6b7280;
+  --text: #f8fafc;
+  --ink: #f8fafc;
+  --muted: #cbd5e1;
+  --faint: #94a3b8;
 
-  /* Hairline Borders */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  /* Soft Borders */
+  --border: rgba(255, 255, 255, 0.11);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.2);
 
   /* Calm Accents */
-  --accent: #f3f4f6;
-  --accent-ink: #0e1015;
-  --primary: #60a5fa;
-  --primary-soft: rgba(96, 165, 250, 0.12);
-  --emerald: #34d399;
-  --emerald-soft: rgba(52, 211, 153, 0.1);
-  --emerald-border: rgba(52, 211, 153, 0.22);
-  --blue: #60a5fa;
-  --blue-soft: rgba(96, 165, 250, 0.12);
+  --accent: #f8fafc;
+  --accent-ink: #1c212b;
+  --primary: #7dd3fc;
+  --primary-soft: rgba(125, 211, 252, 0.14);
+  --emerald: #6ee7b7;
+  --emerald-soft: rgba(110, 231, 183, 0.14);
+  --emerald-border: rgba(110, 231, 183, 0.28);
+  --blue: #7dd3fc;
+  --blue-soft: rgba(125, 211, 252, 0.14);
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Layout & Radii */
-  --container: 960px;
+  --container: 920px;
   --radius-xs: 6px;
   --radius-sm: 8px;
-  --radius: 10px;
-  --radius-lg: 12px;
+  --radius: 12px;
+  --radius-lg: 14px;
   --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-sm: none;
-  --shadow-card: none;
-  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.35);
+  /* Soft Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.14);
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.16);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.24);
 
   /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
