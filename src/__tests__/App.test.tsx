@@ -107,6 +107,7 @@ describe('Meus Recursos (skills.sh style) — Integração', () => {
     const clipboardSpy = vi.spyOn(navigator.clipboard, 'writeText');
     render(<App />);
 
+    expect(screen.getByTestId('site-visits-badge')).toHaveTextContent('1 acessos');
     expect(screen.getByTestId('hero-site-visits')).toHaveTextContent('1 acessos ao site');
 
     const skillCounter = screen.getByTestId('skill-clicks-sdd-architect');

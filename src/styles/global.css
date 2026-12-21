@@ -44,6 +44,33 @@ button {
   padding: 0 24px;
 }
 
+/* Top Visit Bar (no bottom border line) */
+.announcement-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px 2px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.announcement-sep {
+  color: var(--faint);
+}
+
+.announcement-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announcement-link:hover {
+  color: var(--primary);
+}
+
 .live-dot {
   width: 6px;
   height: 6px;
