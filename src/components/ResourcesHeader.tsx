@@ -77,7 +77,7 @@ export function ResourcesHeader({
         <div className="hero-portrait-stage">
           <div className="hero-portrait-glow" aria-hidden="true" />
           <img
-            src="/lari-portrait.webp"
+            src={`${import.meta.env.BASE_URL}lari-portrait.webp`}
             alt="Larissa Albuquerque"
             className="hero-portrait-img"
           />

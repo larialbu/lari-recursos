@@ -36,7 +36,7 @@ export function Navbar({ locale, siteVisits, t, onToggleLocale }: NavbarProps) {
             className="brand-mark"
             aria-label="Laricode Home"
           >
-            <img src="/lari-portrait.webp" alt="" className="brand-avatar" />
+            <img src={`${import.meta.env.BASE_URL}lari-portrait.webp`} alt="" className="brand-avatar" />
             <span>laricode</span>
             <span className="brand-slash">/</span>
             <span>{t.brandSlug}</span>
