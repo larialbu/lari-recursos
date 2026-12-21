@@ -6,102 +6,149 @@ import {
 import type { TranslationDict } from '../i18n/translations';
 
 interface ProjectsSectionProps {
-  id: string;
-  headingId: string;
   locale: Locale;
-  kicker: string;
-  title: string;
-  viewDetailsLabel: string;
-  copyContextLabel: string;
+  t: TranslationDict['projects'];
   items: ProjectDetailItem[];
-  showGithubLink?: boolean;
-  githubLinkLabel?: string;
+  repoStats: Record<string, { stars: number; forks: number }>;
   onSelectProject: (project: ProjectDetailItem) => void;
   onCopyContext: (project: ProjectDetailItem) => void;
 }
 
 /**
- * Reusable section for Personal Projects and Open Source cards with copyable AI context.
+ * Clean, uncluttered Projects & Open Source showcase with live GitHub stars & forks.
  */
 export function ProjectsSection({
-  id,
-  headingId,
   locale,
-  kicker,
-  title,
-  viewDetailsLabel,
-  copyContextLabel,
+  t,
   items,
-  showGithubLink = false,
-  githubLinkLabel,
+  repoStats,
   onSelectProject,
   onCopyContext,
 }: ProjectsSectionProps) {
   if (items.length === 0) return null;
 
-  return (
-    <section id={id} className="resource-section" aria-labelledby={headingId}>
-      <div className="section-header">
-        <div>
-          <span className="section-kicker">{kicker}</span>
-          <h2 id={headingId} className="section-title">
-            {title}
-          </h2>
-        </div>
+  const getCounts = (item: ProjectDetailItem) => {
+    if (item.repoSlug && repoStats[item.repoSlug]) {
+      return repoStats[item.repoSlug];
+    }
+    return { stars: item.stars, forks: item.forks };
+  };
 
-        {showGithubLink && githubLinkLabel && (
+  const totalStars = items.reduce((sum, item) => sum + getCounts(item).stars, 0);
+  const [featured, ...rest] = items;
+  const featuredCounts = getCounts(featured);
+
+  return (
+    <section id="projetos" className="resource-section" aria-labelledby="projects-heading">
+      <div className="section-header section-header--centered">
+        <h2 id="projects-heading" className="section-title">
+          {t.title}
+        </h2>
+        <div className="projects-subbar">
+          <span className="projects-subtext">{t.subtitle}</span>
           <a
             href={GITHUB_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-surface"
           >
-            {githubLinkLabel} ↗
+            <span>☆ Star</span>
+            <span className="count-badge">{totalStars}</span>
           </a>
-        )}
+        </div>
       </div>
 
-      <div className="projects-grid">
-        {items.map((item) => (
-          <article key={item.id} className="card">
+      <div className={rest.length > 0 ? 'showcase-grid' : 'showcase-grid showcase-grid--single'}>
+        <article className="showcase-featured">
+          <div className="showcase-visual showcase-visual--featured">
+            <span className="eyebrow-coral">{featured.eyebrow[locale]}</span>
+            <h3 className="showcase-title" style={{ marginTop: '10px', marginBottom: 0 }}>
+              {featured.title[locale]}
+            </h3>
+          </div>
+
+          <div className="showcase-body">
             <div>
-              <div className="card-top-row">
-                <span className="eyebrow-coral">{item.eyebrow[locale]}</span>
+              <div className="project-title-row" style={{ marginBottom: '10px' }}>
+                <span className="repo-stats" aria-label="GitHub stars and forks">
+                  <span>★ {featuredCounts.stars}</span>
+                  <span>⑂ {featuredCounts.forks}</span>
+                </span>
               </div>
-              <h3 className="card-title">{item.title[locale]}</h3>
-              <p className="card-text">{item.summary[locale]}</p>
+              <p className="card-text">{featured.summary[locale]}</p>
             </div>
 
-            <div>
-              <div className="tags-row" style={{ marginBottom: '16px' }}>
-                {item.tags.map((tag) => (
-                  <span key={tag} className="tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="project-actions">
-                <button
-                  type="button"
-                  className="btn btn-dark"
-                  onClick={() => onSelectProject(item)}
-                >
-                  {viewDetailsLabel}
-                </button>
-                <button
-                  type="button"
+            <div className="project-actions">
+              <button
+                type="button"
+                className="btn btn-surface"
+                onClick={() => onSelectProject(featured)}
+              >
+                {t.viewDetails}
+              </button>
+              <button
+                type="button"
+                className="btn btn-surface"
+                onClick={() => onCopyContext(featured)}
+              >
+                ⧉ {t.copyContext}
+              </button>
+              {featured.repoUrl && (
+                <a
+                  href={featured.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn btn-surface"
-                  onClick={() => onCopyContext(item)}
                 >
-                  ⧉ {copyContextLabel}
-                </button>
-              </div>
+                  {t.openRepo} ↗
+                </a>
+              )}
             </div>
-          </article>
-        ))}
+          </div>
+        </article>
+
+        {rest.length > 0 && (
+          <div className="showcase-stack">
+            {rest.map((item) => {
+              const counts = getCounts(item);
+              return (
+                <article key={item.id} className="showcase-item">
+                  <div className="showcase-item-content">
+                    <div className="project-title-row" style={{ marginBottom: '6px' }}>
+                      <h3 className="card-title" style={{ margin: 0 }}>
+                        {item.title[locale]}
+                      </h3>
+                      <span className="repo-stats" aria-label="GitHub stars and forks">
+                        <span>★ {counts.stars}</span>
+                        <span>⑂ {counts.forks}</span>
+                      </span>
+                    </div>
+                    <p className="card-text" style={{ marginBottom: '14px' }}>
+                      {item.summary[locale]}
+                    </p>
+                    <div className="project-actions">
+                      <button
+                        type="button"
+                        className="btn btn-surface"
+                        onClick={() => onSelectProject(item)}
+                      >
+                        {t.viewDetails}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-surface"
+                        onClick={() => onCopyContext(item)}
+                      >
+                        ⧉ {t.copyContext}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
 }
-
-export type ProjectsModalTranslation = TranslationDict['personal'] | TranslationDict['opensource'];

@@ -13,7 +13,6 @@ import {
   OPEN_SOURCE_PROJECTS,
   PERSONAL_PROJECTS,
   SKILLS,
-  type CategoryFilter,
   type Locale,
   type ProjectDetailItem,
   type SkillItem,
@@ -28,7 +27,6 @@ import { copyToClipboard } from './utils/clipboard';
 
 export function App() {
   const [locale, setLocale] = useState<Locale>('pt');
-  const [activeFilter, setActiveFilter] = useState<CategoryFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [modal, setModal] = useState<ModalState>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -36,11 +34,42 @@ export function App() {
   const [skillClicks, setSkillClicks] = useState<Record<string, number>>(
     () => getAnalyticsSnapshot().skillClicks
   );
+  const [repoStats, setRepoStats] = useState<Record<string, { stars: number; forks: number }>>({});
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const visits = trackSiteVisit();
     setSiteVisits(visits);
+
+    const slugs = [...PERSONAL_PROJECTS, ...OPEN_SOURCE_PROJECTS]
+      .map((p) => p.repoSlug)
+      .filter((s): s is string => Boolean(s));
+
+    Promise.all(
+      slugs.map(async (slug) => {
+        try {
+          const res = await fetch(`https://api.github.com/repos/${slug}`);
+          if (!res.ok) return null;
+          const data = (await res.json()) as { stargazers_count?: number; forks_count?: number };
+          return [
+            slug,
+            { stars: data.stargazers_count ?? 0, forks: data.forks_count ?? 0 },
+          ] as const;
+        } catch {
+          return null;
+        }
+      })
+    )
+      .then((entries) => {
+        const next: Record<string, { stars: number; forks: number }> = {};
+        for (const entry of entries) {
+          if (entry) next[entry[0]] = entry[1];
+        }
+        if (Object.keys(next).length > 0) setRepoStats(next);
+      })
+      .catch(() => {
+        // Keep static fallback counts on network error
+      });
   }, []);
 
   const t = TRANSLATIONS[locale];
@@ -66,19 +95,11 @@ export function App() {
     );
   }, [locale, normalizedQuery]);
 
-  const filteredPersonal = useMemo(() => {
-    if (!normalizedQuery) return PERSONAL_PROJECTS;
-    return PERSONAL_PROJECTS.filter(
-      (p) =>
-        p.title[locale].toLowerCase().includes(normalizedQuery) ||
-        p.summary[locale].toLowerCase().includes(normalizedQuery) ||
-        p.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
-    );
-  }, [locale, normalizedQuery]);
+  const filteredProjects = useMemo(() => {
+    const pool = [...PERSONAL_PROJECTS, ...OPEN_SOURCE_PROJECTS];
 
-  const filteredOpenSource = useMemo(() => {
-    if (!normalizedQuery) return OPEN_SOURCE_PROJECTS;
-    return OPEN_SOURCE_PROJECTS.filter(
+    if (!normalizedQuery) return pool;
+    return pool.filter(
       (p) =>
         p.title[locale].toLowerCase().includes(normalizedQuery) ||
         p.summary[locale].toLowerCase().includes(normalizedQuery) ||
@@ -129,15 +150,11 @@ export function App() {
     [handleCopy, locale, t.toast.copiedContext]
   );
 
-  const showSection = (section: Exclude<CategoryFilter, 'all'>) =>
-    activeFilter === 'all' || activeFilter === section;
-
   const hasVisibleResults =
-    (showSection('skills') && filteredSkills.length > 0) ||
-    (showSection('coupons') && filteredCoupons.length > 0) ||
-    (showSection('roadmaps') && !normalizedQuery) ||
-    (showSection('personal') && filteredPersonal.length > 0) ||
-    (showSection('opensource') && filteredOpenSource.length > 0);
+    filteredSkills.length > 0 ||
+    filteredCoupons.length > 0 ||
+    !normalizedQuery ||
+    filteredProjects.length > 0;
 
   return (
     <>
@@ -152,11 +169,9 @@ export function App() {
         <div className="container">
           <ResourcesHeader
             t={t}
-            activeFilter={activeFilter}
             searchQuery={searchQuery}
             siteVisits={siteVisits}
             totalSkillClicks={totalSkillClicks}
-            onSelectFilter={setActiveFilter}
             onSearchChange={setSearchQuery}
             onCopyCli={handleCopy}
           />
@@ -165,64 +180,35 @@ export function App() {
             <div className="empty-state">{t.header.emptySearch}</div>
           )}
 
-          {showSection('skills') && (
-            <SkillsSection
-              locale={locale}
-              t={t.skills}
-              skills={filteredSkills}
-              skillClicks={skillClicks}
-              onSelectSkill={handleSelectSkill}
-              onCopy={handleCopy}
-              toastCopiedPrompt={t.toast.copiedPrompt}
-              onOpenHardSkills={() => setModal({ type: 'hard-skills' })}
-            />
-          )}
+          <SkillsSection
+            locale={locale}
+            t={t.skills}
+            skills={filteredSkills}
+            skillClicks={skillClicks}
+            onSelectSkill={handleSelectSkill}
+            onCopy={handleCopy}
+            toastCopiedPrompt={t.toast.copiedPrompt}
+            onOpenHardSkills={() => setModal({ type: 'hard-skills' })}
+          />
 
-          {showSection('coupons') && (
-            <CouponsSection
-              locale={locale}
-              t={t.coupons}
-              coupons={filteredCoupons}
-              toastCopiedCoupon={t.toast.copiedCoupon}
-              onCopy={handleCopy}
-            />
-          )}
+          <ProjectsSection
+            locale={locale}
+            t={t.projects}
+            items={filteredProjects}
+            repoStats={repoStats}
+            onSelectProject={(project) => setModal({ type: 'project', project })}
+            onCopyContext={handleCopyProjectContext}
+          />
 
-          {showSection('roadmaps') && !normalizedQuery && (
-            <RoadmapsSection locale={locale} t={t.roadmaps} />
-          )}
+          {!normalizedQuery && <RoadmapsSection locale={locale} t={t.roadmaps} />}
 
-          {showSection('personal') && (
-            <ProjectsSection
-              id="projetos-pessoais"
-              headingId="personal-heading"
-              locale={locale}
-              kicker={t.personal.kicker}
-              title={t.personal.title}
-              viewDetailsLabel={t.personal.viewDetails}
-              copyContextLabel={t.personal.copyContext}
-              items={filteredPersonal}
-              onSelectProject={(project) => setModal({ type: 'project', project })}
-              onCopyContext={handleCopyProjectContext}
-            />
-          )}
-
-          {showSection('opensource') && (
-            <ProjectsSection
-              id="open-source"
-              headingId="opensource-heading"
-              locale={locale}
-              kicker={t.opensource.kicker}
-              title={t.opensource.title}
-              viewDetailsLabel={t.opensource.viewDetails}
-              copyContextLabel={t.opensource.copyContext}
-              items={filteredOpenSource}
-              showGithubLink
-              githubLinkLabel={t.opensource.githubLink}
-              onSelectProject={(project) => setModal({ type: 'project', project })}
-              onCopyContext={handleCopyProjectContext}
-            />
-          )}
+          <CouponsSection
+            locale={locale}
+            t={t.coupons}
+            coupons={filteredCoupons}
+            toastCopiedCoupon={t.toast.copiedCoupon}
+            onCopy={handleCopy}
+          />
         </div>
       </main>
 

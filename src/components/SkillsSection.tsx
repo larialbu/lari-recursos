@@ -96,13 +96,10 @@ export function SkillsSection({
         })}
       </div>
 
-      <div className="hard-skills-banner">
-        <div>
-          <h3 className="hard-skills-title">{t.hardSkillsTitle}</h3>
-          <p className="hard-skills-list">{t.hardSkillsList}</p>
-        </div>
-        <button type="button" className="btn btn-surface" onClick={onOpenHardSkills}>
-          {t.viewStackBtn}
+      <div className="hard-skills-link-row">
+        <span className="hard-skills-list">{t.hardSkillsList}</span>
+        <button type="button" className="text-link-btn" onClick={onOpenHardSkills}>
+          {t.viewStackBtn} →
         </button>
       </div>
     </section>

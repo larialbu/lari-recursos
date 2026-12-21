@@ -13,36 +13,33 @@ describe('Meus Recursos (skills.sh style) — Integração', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: 'Skills, Cupons & Roadmaps' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Meus recursos de dev, IA & Open Source.' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Switch to English' }));
 
-    expect(screen.getByRole('heading', { name: 'Skills, Coupons & Roadmaps' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'My dev, AI & Open Source resources.' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Mudar para Português' })).toHaveTextContent('PT');
 
     await user.click(screen.getByRole('button', { name: 'Mudar para Português' }));
-    expect(screen.getByRole('heading', { name: 'Skills, Cupons & Roadmaps' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Meus recursos de dev, IA & Open Source.' })).toBeInTheDocument();
   });
 
-  it('TI-02: filtra seções ao clicar nas pílulas de categoria e via busca', async () => {
+  it('TI-02: filtra recursos dinamicamente pela barra de busca', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'Diretório de Skills' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cupons Exclusivos' })).toBeInTheDocument();
 
-    const couponsFilter = screen.getByRole('button', { name: 'Cupons (5)' });
-    await user.click(couponsFilter);
-
-    expect(couponsFilter).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('heading', { name: 'Cupons Exclusivos' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Diretório de Skills' })).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Todos' }));
     const searchInput = screen.getByRole('searchbox');
     await user.type(searchInput, 'sdd-architect');
     expect(screen.getByText('/sdd-architect')).toBeInTheDocument();
     expect(screen.queryByText('/token-saver')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Cupons Exclusivos' })).not.toBeInTheDocument();
+
+    await user.clear(searchInput);
+    expect(screen.getByText('/token-saver')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Cupons Exclusivos' })).toBeInTheDocument();
   });
 
   it('TI-03: copia CLI, pedido de instalação, cupom e e-mail com feedback via toast', async () => {
@@ -73,7 +70,7 @@ describe('Meus Recursos (skills.sh style) — Integração', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'Ver stack completa' }));
+    await user.click(screen.getByRole('button', { name: /Ver stack completa/i }));
     const stackDialog = screen.getByRole('dialog');
     expect(within(stackDialog).getByText('Hard Skills & Stack Técnica')).toBeInTheDocument();
 
@@ -111,7 +108,7 @@ describe('Meus Recursos (skills.sh style) — Integração', () => {
     render(<App />);
 
     expect(screen.getByTestId('site-visits-badge')).toHaveTextContent('1 acessos');
-    expect(screen.getByTestId('hero-site-visits')).toHaveTextContent('1acessos ao site');
+    expect(screen.getByTestId('hero-site-visits')).toHaveTextContent('1 acessos ao site');
 
     const skillCounter = screen.getByTestId('skill-clicks-sdd-architect');
     expect(skillCounter).toHaveTextContent('0 acessos');
@@ -120,7 +117,7 @@ describe('Meus Recursos (skills.sh style) — Integração', () => {
     await user.click(skillBtn);
 
     expect(screen.getByTestId('skill-clicks-sdd-architect')).toHaveTextContent('1 acessos');
-    expect(screen.getByTestId('total-skill-clicks')).toHaveTextContent('1cliques em skills');
+    expect(screen.getByTestId('total-skill-clicks')).toHaveTextContent('1 cliques em skills');
 
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText('/sdd-architect')).toBeInTheDocument();

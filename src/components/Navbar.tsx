@@ -36,6 +36,7 @@ export function Navbar({ locale, siteVisits, t, onToggleLocale }: NavbarProps) {
             className="brand-mark"
             aria-label="Laricode Home"
           >
+            <img src="/lari-portrait.webp" alt="" className="brand-avatar" />
             <span>laricode</span>
             <span className="brand-slash">/</span>
             <span>{t.brandSlug}</span>
@@ -45,14 +46,14 @@ export function Navbar({ locale, siteVisits, t, onToggleLocale }: NavbarProps) {
             <a href="#skills" className="nav-link">
               Skills
             </a>
-            <a href="#cupons" className="nav-link">
-              {locale === 'pt' ? 'Cupons' : 'Coupons'}
+            <a href="#projetos" className="nav-link">
+              {locale === 'pt' ? 'Projetos' : 'Projects'}
             </a>
             <a href="#roadmaps" className="nav-link">
               Roadmaps
             </a>
-            <a href="#open-source" className="nav-link">
-              Open Source
+            <a href="#cupons" className="nav-link">
+              {locale === 'pt' ? 'Cupons' : 'Coupons'}
             </a>
             <a
               href={LARICODE_HOME_URL}

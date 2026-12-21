@@ -41,18 +41,14 @@ export interface TranslationDict {
     kicker: string;
     title: string;
   };
-  personal: {
+  projects: {
     kicker: string;
     title: string;
-    viewDetails: string;
-    copyContext: string;
-  };
-  opensource: {
-    kicker: string;
-    title: string;
+    subtitle: string;
     githubLink: string;
     viewDetails: string;
     copyContext: string;
+    openRepo: string;
   };
   modal: {
     close: string;
@@ -92,8 +88,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     },
     header: {
       eyebrow: 'LARICODE · DIRETÓRIO DE RECURSOS',
-      title: 'Skills, Cupons & Roadmaps',
-      subtitle: 'Hub minimalista com Agent Skills, cupons de parceiros, trilhas de estudo e projetos open source.',
+      title: 'Meus recursos de dev, IA & Open Source.',
+      subtitle: 'Da Larissa Albuquerque · GEG Recife · @ BBTS · CIn/UFPE',
       cliCopy: 'Copiar',
       cliCopied: 'Copiado',
       searchPlaceholder: 'Buscar skills, cupons, roadmaps ou projetos...',
@@ -130,18 +126,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       kicker: 'TRILHA DE ESTUDOS',
       title: 'O que estou estudando',
     },
-    personal: {
-      kicker: 'EXPERIMENTOS & PRODUTOS',
-      title: 'Projetos Pessoais',
-      viewDetails: 'Ver detalhes',
-      copyContext: 'Copiar contexto',
-    },
-    opensource: {
-      kicker: 'CÓDIGO ABERTO',
-      title: 'Open Source',
+    projects: {
+      kicker: 'PROJETOS & OPEN SOURCE',
+      title: 'Projetos & Open Source',
+      subtitle: 'Tudo open source no GitHub',
       githubLink: 'GitHub @larialbu',
       viewDetails: 'Ver detalhes',
       copyContext: 'Copiar contexto',
+      openRepo: 'Abrir repo',
     },
     modal: {
       close: 'Fechar',
@@ -179,8 +171,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     },
     header: {
       eyebrow: 'LARICODE · RESOURCES DIRECTORY',
-      title: 'Skills, Coupons & Roadmaps',
-      subtitle: 'Minimalist hub for Agent Skills, partner coupons, study tracks, and open-source projects.',
+      title: 'My dev, AI & Open Source resources.',
+      subtitle: 'By Larissa Albuquerque · GEG Recife · @ BBTS · CIn/UFPE',
       cliCopy: 'Copy',
       cliCopied: 'Copied',
       searchPlaceholder: 'Search skills, coupons, roadmaps, or projects...',
@@ -217,18 +209,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       kicker: 'LEARNING TRACKS',
       title: 'What I’m Studying',
     },
-    personal: {
-      kicker: 'EXPERIMENTS & PRODUCTS',
-      title: 'Personal Projects',
-      viewDetails: 'View details',
-      copyContext: 'Copy context',
-    },
-    opensource: {
-      kicker: 'OPEN SOURCE',
-      title: 'Open Source',
+    projects: {
+      kicker: 'PROJECTS & OPEN SOURCE',
+      title: 'Projects & Open Source',
+      subtitle: 'Everything open source on GitHub',
       githubLink: 'GitHub @larialbu',
       viewDetails: 'View details',
       copyContext: 'Copy context',
+      openRepo: 'Open repo',
     },
     modal: {
       close: 'Close',

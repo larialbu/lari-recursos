@@ -1,39 +1,27 @@
 import { useState } from 'react';
-import { SKILLS, type CategoryFilter } from '../data/resources';
+import { SKILLS } from '../data/resources';
 import type { TranslationDict } from '../i18n/translations';
 
 interface ResourcesHeaderProps {
   t: TranslationDict;
-  activeFilter: CategoryFilter;
   searchQuery: string;
   siteVisits: number;
   totalSkillClicks: number;
-  onSelectFilter: (filter: CategoryFilter) => void;
   onSearchChange: (value: string) => void;
   onCopyCli: (command: string, feedbackMessage: string) => Promise<void>;
 }
 
-const FILTER_ORDER: CategoryFilter[] = [
-  'all',
-  'skills',
-  'coupons',
-  'roadmaps',
-  'personal',
-  'opensource',
-];
-
 const CLI_COMMAND = 'npx skills add larialbu/lari-skills';
 
 /**
- * Clean asymmetric hero header with inline CLI copy, live metrics, and search/category controls.
+ * ganeko.dev-style 2-column hero: headline + bio + CLI/metrics on the left,
+ * portrait slot with ambient glow on the right, and full-width search bar below.
  */
 export function ResourcesHeader({
   t,
-  activeFilter,
   searchQuery,
   siteVisits,
   totalSkillClicks,
-  onSelectFilter,
   onSearchChange,
   onCopyCli,
 }: ResourcesHeaderProps) {
@@ -47,14 +35,14 @@ export function ResourcesHeader({
 
   return (
     <section className="page-header" aria-labelledby="resources-title">
-      <div className="hero-grid">
-        <div>
+      <div className="hero-grid hero-grid--portrait">
+        <div className="hero-copy">
           <h1 id="resources-title" className="page-title">
             {t.header.title}
           </h1>
           <p className="page-subtitle">{t.header.subtitle}</p>
 
-          <div className="cli-box" style={{ marginTop: '20px' }}>
+          <div className="cli-box" style={{ marginTop: '22px' }}>
             <div className="cli-cmd">
               <span className="cli-prompt" aria-hidden="true">
                 $
@@ -70,42 +58,33 @@ export function ResourcesHeader({
               {cliCopied ? t.header.cliCopied : t.header.cliCopy}
             </button>
           </div>
+
+          <div className="hero-inline-metrics">
+            <span>
+              <strong className="metric-value">{SKILLS.length}</strong> {t.header.metricsSkills}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span data-testid="total-skill-clicks">
+              <strong className="metric-value">{totalSkillClicks}</strong> {t.header.metricsClicks}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span data-testid="hero-site-visits">
+              <strong className="metric-value">{siteVisits}</strong> {t.header.metricsVisits}
+            </span>
+          </div>
         </div>
 
-        <div className="metrics-strip">
-          <div className="metric-chip">
-            <span className="metric-value">{SKILLS.length}</span>
-            <span>{t.header.metricsSkills}</span>
-          </div>
-          <div className="metric-chip" data-testid="total-skill-clicks">
-            <span className="metric-value">{totalSkillClicks}</span>
-            <span>{t.header.metricsClicks}</span>
-          </div>
-          <div className="metric-chip" data-testid="hero-site-visits">
-            <span className="metric-value">{siteVisits}</span>
-            <span>{t.header.metricsVisits}</span>
-          </div>
+        <div className="hero-portrait-stage">
+          <div className="hero-portrait-glow" aria-hidden="true" />
+          <img
+            src="/lari-portrait.webp"
+            alt="Larissa Albuquerque"
+            className="hero-portrait-img"
+          />
         </div>
       </div>
 
       <div className="controls-row">
-        <div className="filter-bar" role="group" aria-label="Filtrar recursos por categoria">
-          {FILTER_ORDER.map((key) => {
-            const isActive = activeFilter === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                className={`filter-pill ${isActive ? 'filter-pill--active' : ''}`}
-                aria-pressed={isActive}
-                onClick={() => onSelectFilter(key)}
-              >
-                {t.filters[key]}
-              </button>
-            );
-          })}
-        </div>
-
         <div className="search-wrap">
           <span className="search-icon" aria-hidden="true">
             ⌕

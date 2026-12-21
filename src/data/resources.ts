@@ -55,6 +55,9 @@ export interface ProjectDetailItem {
   highlights: LocalizedText[];
   tags: string[];
   repoUrl: string | null;
+  repoSlug?: string;
+  stars: number;
+  forks: number;
 }
 
 export interface HardSkillGroup {
@@ -452,6 +455,8 @@ export const PERSONAL_PROJECTS: ProjectDetailItem[] = [
     ],
     tags: ['Mastra', 'MCPs', 'RAG', 'TypeScript'],
     repoUrl: GITHUB_PROFILE_URL,
+    stars: 0,
+    forks: 0,
   },
 ];
 
@@ -479,6 +484,9 @@ export const OPEN_SOURCE_PROJECTS: ProjectDetailItem[] = [
     ],
     tags: ['Agent Skills', 'SKILL.md', 'MCP', 'Code Review'],
     repoUrl: LARI_SKILLS_REPO_URL,
+    repoSlug: 'larialbu/lari-skills',
+    stars: 0,
+    forks: 0,
   },
   {
     id: 'lari-sdd',
@@ -503,6 +511,9 @@ export const OPEN_SOURCE_PROJECTS: ProjectDetailItem[] = [
     ],
     tags: ['SDD', 'Spec-Driven', 'AI Agents', 'Architecture'],
     repoUrl: 'https://github.com/larialbu/lari-sdd',
+    repoSlug: 'larialbu/lari-sdd',
+    stars: 0,
+    forks: 0,
   },
   {
     id: 'templates-fullstack',
@@ -526,5 +537,7 @@ export const OPEN_SOURCE_PROJECTS: ProjectDetailItem[] = [
     ],
     tags: ['TypeScript', 'NestJS', 'Next.js', 'MCP'],
     repoUrl: GITHUB_PROFILE_URL,
+    stars: 0,
+    forks: 0,
   },
 ];
