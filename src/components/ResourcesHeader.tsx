@@ -99,10 +99,6 @@ export function ResourcesHeader({
               className="hero-portrait-img"
             />
           </div>
-          <span className="portrait-badge">
-            <span className="portrait-badge-dot" aria-hidden="true" />
-            GOOGLE AMBASSADOR
-          </span>
         </div>
       </div>
 
