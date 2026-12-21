@@ -1,0 +1,50 @@
+:root {
+  /* Comfortable Slate Dark Palette ("dark, mas de boa" + seções bem separadas) */
+  --bg: #111217;
+  --bg-elevated: #181920;
+  --surface: #181920;
+  --surface-hover: #232530;
+  --surface-muted: #1f212a;
+
+  /* Text */
+  --text: #f1f5f9;
+  --ink: #f1f5f9;
+  --muted: #a1aab8;
+  --faint: #788296;
+
+  /* Borders */
+  --border: #2a2d3a;
+  --border-subtle: #232632;
+  --border-strong: #3b4052;
+
+  /* Calm Accents */
+  --accent: #f1f5f9;
+  --accent-ink: #111217;
+  --primary: #60a5fa;
+  --primary-soft: rgba(96, 165, 250, 0.14);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.12);
+  --emerald-border: rgba(52, 211, 153, 0.28);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.14);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Radii */
+  --container: 1000px;
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.34);
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
