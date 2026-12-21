@@ -1,10 +1,10 @@
 :root {
-  /* Clean, Soft Graphite/Slate Dark Palette (not pitch black) */
-  --bg: #1c212b;
-  --bg-elevated: #242a37;
-  --surface: #242a37;
-  --surface-hover: #2d3545;
-  --surface-muted: #2a3140;
+  /* Laricode Bauhaus Pattern in Comfortable Dark Mode */
+  --bg: #181a20;
+  --bg-elevated: #20232b;
+  --surface: #20232b;
+  --surface-hover: #282c37;
+  --surface-muted: #262a34;
 
   /* Text */
   --text: #f8fafc;
@@ -12,38 +12,47 @@
   --muted: #cbd5e1;
   --faint: #94a3b8;
 
-  /* Soft Borders */
-  --border: rgba(255, 255, 255, 0.11);
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.12);
   --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.24);
 
-  /* Calm Accents */
+  /* Laricode Bauhaus / Dopamine Accents */
+  --klein: #3b6cff;
+  --klein-soft: rgba(59, 108, 255, 0.16);
+  --coral: #ff5a3c;
+  --coral-soft: rgba(255, 90, 60, 0.16);
+  --marigold: #ffd23f;
+  --marigold-ink: #181a20;
+  --marigold-soft: rgba(255, 210, 63, 0.15);
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --emerald-border: rgba(16, 185, 129, 0.3);
+
   --accent: #f8fafc;
-  --accent-ink: #1c212b;
-  --primary: #7dd3fc;
-  --primary-soft: rgba(125, 211, 252, 0.14);
-  --emerald: #6ee7b7;
-  --emerald-soft: rgba(110, 231, 183, 0.14);
-  --emerald-border: rgba(110, 231, 183, 0.28);
-  --blue: #7dd3fc;
-  --blue-soft: rgba(125, 211, 252, 0.14);
+  --accent-ink: #181a20;
+  --primary: var(--klein);
+  --primary-soft: var(--klein-soft);
+  --blue: var(--klein);
+  --blue-soft: var(--klein-soft);
 
-  /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Laricode Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Layout & Radii */
-  --container: 920px;
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 14px;
+  --container: 1020px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 20px;
   --radius-pill: 9999px;
 
-  /* Soft Shadows */
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.14);
-  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.16);
-  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.24);
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.34);
 
   /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);

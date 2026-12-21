@@ -9,7 +9,7 @@ interface NavbarProps {
 }
 
 /**
- * Slim announcement bar + clean editorial navbar inspired by the reference structure.
+ * Floating pill capsule navbar following laricode.com's Bauhaus pattern in dark mode.
  */
 export function Navbar({ locale, siteVisits, t, onToggleLocale }: NavbarProps) {
   return (
@@ -29,18 +29,22 @@ export function Navbar({ locale, siteVisits, t, onToggleLocale }: NavbarProps) {
 
       <div className="navbar-wrap">
         <header className="navbar-capsule">
-          <a
-            href={LARICODE_HOME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="brand-mark"
-            aria-label="Laricode Home"
-          >
-            <img src={`${import.meta.env.BASE_URL}lari-portrait.webp`} alt="" className="brand-avatar" />
-            <span>laricode</span>
-            <span className="brand-slash">/</span>
-            <span>{t.brandSlug}</span>
-          </a>
+          <div className="brand-group">
+            <a
+              href={LARICODE_HOME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="brand-mark-circle"
+              aria-label="Laricode Home"
+            >
+              LA
+            </a>
+            <span className="bauhaus-trio" aria-hidden="true">
+              <span className="shape-circle" />
+              <span className="shape-square" />
+              <span className="shape-triangle" />
+            </span>
+          </div>
 
           <nav className="nav-actions" aria-label="Navegação principal">
             <a href="#skills" className="nav-link">

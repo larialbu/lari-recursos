@@ -14,8 +14,9 @@ interface ResourcesHeaderProps {
 const CLI_COMMAND = 'npx skills add larialbu/lari-skills';
 
 /**
- * ganeko.dev-style 2-column hero: headline + bio + CLI/metrics on the left,
- * portrait slot with ambient glow on the right, and full-width search bar below.
+ * Hero combining ganeko.dev's clean 2-column structure with laricode.com's Bauhaus pattern:
+ * pill eyebrow, Bricolage Grotesque headline with coral dot, inline highlighted bio pills,
+ * CLI copy bar, and arch-framed portrait with Bauhaus shapes.
  */
 export function ResourcesHeader({
   t,
@@ -37,10 +38,24 @@ export function ResourcesHeader({
     <section className="page-header" aria-labelledby="resources-title">
       <div className="hero-grid hero-grid--portrait">
         <div className="hero-copy">
+          <div className="hero-eyebrow-pill">
+            <span className="live-dot" aria-hidden="true" />
+            <span>RECIFE · BR · LARICODE</span>
+          </div>
+
           <h1 id="resources-title" className="page-title">
             {t.header.title}
+            <span className="title-coral-dot" aria-hidden="true">
+              .
+            </span>
           </h1>
-          <p className="page-subtitle">{t.header.subtitle}</p>
+
+          <p className="page-subtitle">
+            Da Larissa Albuquerque, líder{' '}
+            <span className="bio-pill">GEG Recife</span>, dev{' '}
+            <span className="bio-pill bio-pill--blue">@ BBTS</span> e mestranda no{' '}
+            <span className="bio-pill bio-pill--coral">CIn/UFPE</span>.
+          </p>
 
           <div className="cli-box" style={{ marginTop: '22px' }}>
             <div className="cli-cmd">
@@ -75,12 +90,19 @@ export function ResourcesHeader({
         </div>
 
         <div className="hero-portrait-stage">
-          <div className="hero-portrait-glow" aria-hidden="true" />
-          <img
-            src={`${import.meta.env.BASE_URL}lari-portrait.webp`}
-            alt="Larissa Albuquerque"
-            className="hero-portrait-img"
-          />
+          <div className="bauhaus-sun-bg" aria-hidden="true" />
+          <div className="bauhaus-coral-bg" aria-hidden="true" />
+          <div className="hero-portrait-arch">
+            <img
+              src={`${import.meta.env.BASE_URL}lari-portrait.webp`}
+              alt="Larissa Albuquerque"
+              className="hero-portrait-img"
+            />
+          </div>
+          <span className="portrait-badge">
+            <span className="portrait-badge-dot" aria-hidden="true" />
+            GOOGLE AMBASSADOR
+          </span>
         </div>
       </div>
 
